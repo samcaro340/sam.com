@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conejito Dulce - Pastelería y Cafetería</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #fff7f0;
+            color: #333;
+        }
+
+        header {
+            background-color: #ffc8dd;
+            display: flex;
+            justify-content: center; /* centrado horizontal */
+            align-items: center;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            max-height: 60px; /* controla el tamaño */
+            height: auto;
+        }
+
+        nav {
+            position: absolute;
+            right: 30px;
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #ffafcc;
+            border-radius: 8px;
+            padding: 10px;
+            top: 50px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .menu-button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .menu-button:hover + .menu,
+        .menu:hover {
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to right, #ffe5ec, #ffd6e0);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        section {
+            padding: 40px 20px;
+        }
+
+        .gallery, .seasonal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img, .seasonal img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .formulario {
+            background-color: #ffeef1;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .formulario input, .formulario textarea, .formulario select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .formulario button {
+            background-color: #ff5e78;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .extra-form-button {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .extra-form-button a button {
+            padding: 10px 20px;
+            background-color: #cdb4db;
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #ffc8dd;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            margin: 0 10px;
+            color: #333;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="logotipo">
+        </div>
+        <nav>
+            <button class="menu-button">☰ Menú</button>
+            <div class="menu">
+                <a href="#galeria">Galería</a>
+                <a href="#reservaciones">Reservaciones</a>
+                <a href="#pedidos">Pedidos</a>
+                <a href="#temporada">Sabores de temporada</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Bienvenidos a Conejito Dulce</h1>
+        <p>Tu rincón favorito de postres, café y dulzura</p>
+    </div>
+
+    <section id="galeria">
+        <h2>Postres y Bebidas</h2>
+        <div class="gallery">
+            <img src="pch.jpg" alt="Pastel de Chocolate">
+            <img src="chs.jpg" alt="Cheesecake">
+            <img src="fpc.jpg" alt="Frappé">
+            <img src="cf.jpg" alt="Café">
+        </div>
+    </section>
+
+    <section id="temporada">
+        <h2>Sabores de Temporada</h2>
+        <div class="seasonal">
+            <img src="clz.jpg" alt="Pastel de calabaza">
+            <img src="lmd.jpg" alt="Limonada especial">
+        </div>
+    </section>
+
+    <section id="reservaciones">
+        <h2>Reservaciones</h2>
+        <div class="formulario">
+            <form>
+                <label>Nombre:</label>
+                <input type="text" required>
+                <label>Correo electrónico:</label>
+                <input type="email" required>
+                <label>Fecha de visita:</label>
+                <input type="date" required>
+                <label>Comentarios:</label>
+                <textarea rows="3"></textarea>
+                <button type="submit">Reservar</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="pedidos">
+        <h2>Pedidos para llevar</h2>
+        <div class="formulario">
+            <form>
+                <label>Nombre:</label>
+                <input type="text" required>
+                <label>Producto:</label>
+                <select>
+                    <option>Pastel de chocolate</option>
+                    <option>Cheesecake</option>
+                    <option>Frappé</option>
+                    <option>Café caliente</option>
+                </select>
+                <label>Cantidad:</label>
+                <input type="number" min="1" value="1">
+                <label>Notas adicionales:</label>
+                <textarea rows="2"></textarea>
+                <button type="submit">Hacer pedido</button>
+            </form>
+        </div>
+
+        <!-- Botón para ir al formulario adicional -->
+        <div class="extra-form-button">
+            <a href="formulario2.html">
+                <button>Ir al Formulario Extra</button>
+            </a>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <p>Síguenos en redes sociales:</p>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+        <p>&copy; 2025 Conejito Dulce 🍰🐰</p>
+    </footer>
+
+</body>
+</html>
